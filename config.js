@@ -7,5 +7,5 @@ window.SCF_CONFIG = {
     appId: "1:213611913838:web:b584326ed72ff44eb5bc7f",
   },
   // ID de cliente OAuth do Google (backup no Drive). Opcional: também pode ser definido por cliente no painel do administrador geral.
-  googleClientId: "",
+  googleClientId: "886931515363-49nb1fqi8i7o3dohecvc2d30ba5fsph6.apps.googleusercontent.com",
 };
