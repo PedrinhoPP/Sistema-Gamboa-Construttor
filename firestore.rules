@@ -82,6 +82,16 @@ service cloud.firestore {
       allow delete: if isMaster();
     }
 
+    // ---------- contador dos números de chamado (ERR / MEL / DUV): só pode subir de 1 em 1 ----------
+    match /counters/{id} {
+      allow read: if hasProfile() && me().active == true;
+      allow create: if hasProfile() && me().active == true && id in ['ERR', 'MEL', 'DUV']
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if hasProfile() && me().active == true && id in ['ERR', 'MEL', 'DUV']
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+      allow delete: if false;
+    }
+
     // ---------- registro de acessos ----------
     match /tenants/{t}/accesslog/{id} {
       allow create: if isActiveMember(t) && request.resource.data.email == request.auth.token.email;
